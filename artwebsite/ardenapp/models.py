@@ -30,7 +30,7 @@ class GeeksModel(models.Model):
                         ("watercolor", "Watercolor"),
                         ("pencil", "Pencil"),
                         ("mixedMedia", "Mixed Media")])
-    price = models.DecimalField(decimal_places=2)
+    price = models.DecimalField(max_digits = 6, decimal_places=2)
     isSold = models.BooleanField(default=False)
     bio = models.TextField()
 

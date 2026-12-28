@@ -11,6 +11,12 @@ cd artwebsite
 python manage.py startapp site
 '''
 
+artwebsite is the name of the project itself, and ardenapp is the smaller application within it that houses the specific components for the site.
+
+All spencer-related pages and views are either commented to the side for safekeeping, or they are kept in a named folder.
+
+The Django project operates via pages which are served through URLS. These must exist in ardenapp/urls.py, and they must map to a corresponding function in views.py. These functions must return an HTML file in ardenapp/templates/ardenapp, although deployment to PythonAnywhere may require that they exist elsewhere. 
+
 https://www.w3schools.com/django/django_urls.php
 
 Note that if you make a change to the css and the changes aren't immediately visible, try cmd + f5. 

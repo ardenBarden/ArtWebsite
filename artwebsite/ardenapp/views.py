@@ -3,6 +3,12 @@ from django.http import HttpResponse
 
 # Display a simple welcome page where users can navigate to various pages. 
 # Initially, let's start with an about page.
+
+def homepage(request):
+    return render(request, 'ardenapp/homepage.html')
+
+
+############## SPENCER SITE PAGES ####################################
 def home(request):
     if request.method == 'POST':
         #trying to make it so that revisiting a page doesnt replay animations

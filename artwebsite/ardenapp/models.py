@@ -35,4 +35,4 @@ class GeeksModel(models.Model):
     bio = models.TextField()
 
     def __str__(self):
-        return "%s, %s"%(self.title, self.dim) #trying to make it return a string
+        return f"{self.title}, {self.dim}" #trying to make it return a string

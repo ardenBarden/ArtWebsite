@@ -7,21 +7,29 @@
     <link rel="stylesheet" href="{% static 'home.css' %}">
 </head>
 <body class="initial">
-    <div class="img-container">
-        <img class="img" src="{% static 'big_ole_smile.png' %}" alt="Big Ole Smile">
+    <center>
+    <div class="header-image">
+        <img class="center-fit" src="{% static 'header_img.jpeg' %}" alt="home page image">
+        <h2 class="overlay-text">Arden Neff</h2>
     </div>
-    <h2 class="heading">Welcome!</h2>
+    <h1 class="heading">Welcome!</h1>
+    <font size=4>
+        <p>My name is Arden, and I make art for you and me. Check my shiz out.</p>
+    </font>
+
     <div class="flexbox-vertical-buttons">
         <div class="gallery">
             <a href="gallery">
                 <button>View Gallery</button>
             </a>
         </div>
+        
         <div class="shop">
             <a href="shop">
                 <button>Shop</button>
             </a>
         </div>
     </div>
+    </center>
 </body>
 </html>

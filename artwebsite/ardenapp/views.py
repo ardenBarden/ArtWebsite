@@ -7,6 +7,9 @@ from django.http import HttpResponse
 def homepage(request):
     return render(request, 'ardenapp/homepage.html')
 
+def gallery(request):
+    return render(request, 'ardenapp/gallery.html')
+
 
 ############## SPENCER SITE PAGES ####################################
 def home(request):

@@ -11,7 +11,7 @@ urlpatterns = [
     ################################################################
 
     path('', views.homepage, name='homepage'),
-    # path('gallery', views.gallery, name='gallery'),
+    path('gallery', views.gallery, name='gallery'),
     # path('shop', views.shop, name='shop'),
     # path('cart', views.cart, name='cart'),
     # path('item', views.item, name='item'),

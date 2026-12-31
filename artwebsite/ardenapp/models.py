@@ -20,7 +20,7 @@ Each art piece, regardless of form, will contain:
 - bio (String) : text description of the piece itself in my own words. 
     To display on the screen that appears when users click on a piece. 
 """ 
-class GeeksModel(models.Model):
+class ArtPiece(models.Model):
     image = models.ImageField(upload_to='images/')
     title = models.CharField(max_length=200)
     dim = models.CharField(max_length=200)

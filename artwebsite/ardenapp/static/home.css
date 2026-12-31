@@ -4,6 +4,21 @@ body {
     color: #000000;
     background-color: whitesmoke;
 }
+
+.flexbox-vertical-buttons {
+  display: flex;           /* New standard for modern browsers */
+  flex-direction: column;
+  gap: 25px; 
+  align-items: center;
+}
+
+.borderless-button {
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
 /* https://stackoverflow.com/questions/6169666/how-to-resize-an-image-to-fit-in-the-browser-window */
 .header-image {
     display: grid;

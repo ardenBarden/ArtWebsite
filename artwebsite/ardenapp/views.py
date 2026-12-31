@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import ArtPiece
+import json
 
 # Display a simple welcome page where users can navigate to various pages. 
 # Initially, let's start with an about page.
@@ -8,6 +10,13 @@ def homepage(request):
     return render(request, 'ardenapp/homepage.html')
 
 def gallery(request):
+    # When the user clicks through to the gallery, 
+    # I need to pull all relevant images from the sqlite database to host them 
+    # On the page
+    allPieces = ArtPiece.objects.all()
+    result = {
+        'pieces': allPieces
+    }
     return render(request, 'ardenapp/gallery.html')
 
 

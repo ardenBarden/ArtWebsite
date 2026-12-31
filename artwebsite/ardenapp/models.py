@@ -30,9 +30,9 @@ class ArtPiece(models.Model):
                         ("watercolor", "Watercolor"),
                         ("pencil", "Pencil"),
                         ("mixedMedia", "Mixed Media")])
-    price = models.DecimalField(max_digits = 6, decimal_places=2)
+    price = models.DecimalField(max_digits = 6, decimal_places=2, blank=True)
     isSold = models.BooleanField(default=False)
     bio = models.TextField()
 
     def __str__(self):
-        return f"{self.title}, {self.dim}" #trying to make it return a string
+        return f"\"{self.title}\", {self.dim}" #trying to make it return a string

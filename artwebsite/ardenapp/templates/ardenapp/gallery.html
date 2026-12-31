@@ -6,4 +6,16 @@
     <title>Gallery</title>
     <link rel="stylesheet" href="{% static 'gallery.css' %}">
 </head>
+<body>
+    <center>
+    <div>
+        <h1 class="heading">Gallery</h1>
+    </div>
+        <h2>
+            {% for piece in pieces %}
+                <img src="{{ piece.image.url }}">
+            {% endfor %}
+        </h2>
+    </center>
+</body>
 </html>

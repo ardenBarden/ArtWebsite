@@ -1,0 +1,6 @@
+/* Apply a monospace font to the entire page */
+body {
+    font-family: 'Courier New', Courier;
+    color: black;
+    background-color: whitesmoke;
+}

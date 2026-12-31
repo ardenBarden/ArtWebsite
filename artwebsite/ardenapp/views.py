@@ -17,7 +17,8 @@ def gallery(request):
     result = {
         'pieces': allPieces
     }
-    return render(request, 'ardenapp/gallery.html')
+    print(result)
+    return render(request, 'ardenapp/gallery.html', result)
 
 
 ############## SPENCER SITE PAGES ####################################

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Home Page</title>
     <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
     <center>
@@ -13,23 +14,171 @@
         <h2 class="overlay-text">Arden Neff</h2>
     </div>
     <h1 class="heading">Welcome!</h1>
-    <font size=4>
-        <p>My name is Arden, and I make art for you and me. Check my shiz out.</p>
-    </font>
 
     <div class="flexbox-vertical-buttons">
         <div>
             <a href="gallery">
                 <button class="borderless-button">GALLERY</button>
             </a>
-        </div>
-        
-        <div>
+            <br>
             <a href="shop">
                 <button class="borderless-button">SHOP</button>
             </a>
         </div>
     </div>
+    <font size=4>
+        <p>I'm a Texas-born-and-raised acrylic painter and ceramicist. I love to create, 
+            and as my sales and commissions increase, I wanted to design a space to combine my three 
+            favorite things: art, computer science, and being the center of attention. </p>
+        <br>
+        <p>This website uses Django, a free Python-based web framework. I host it using Pythonanywhere
+            so that I can serve my image files to you. Your data is not stored or tracked. I keep the gallery as up-to-date as possible, 
+            so all pricing and availability should be accurate! </p>
+         <br>
+        <p> Want to inquire about a piece? Thinking of commissioning something new? 
+            Hate my website and want to give feedback? Submit the form below to send me an email,
+            and I'll reply as soon as I can. </p>
+    </font>
+            <!-- Form for email submittal -->
+        <div class="super_container">
+            <div class="card">
+                <div class="card-body">
+                    <form method="post" id="contactForm">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <div class="d-flex">
+                                <label id="name-label" for="name">Name:</label>
+                                <input type="text" id="name" name="name" class="form-control contact-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="d-flex">
+                                <label id="email-label" for="email">Email:</label>
+                                <input type="email" id="email" name="email" class="form-control contact-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label id="message-label" for="message">Message:</label>
+                            <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-group captcha-container">
+                            <label id="captcha-label" for="captcha">Captcha:</label>
+                            <div class="captcha-wrapper">
+                                <div class="captcha-input-row">
+                                    {{ form.captcha }}
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="button_fill intro_button contact-submit-button">Submit</button>
+                    </form>
+                </div>
+            </div>
+                                            
+
+            <div id="contactPopup" class="alert" role="status" aria-live="polite" style="display: none;">
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
     </center>
 </body>
 </html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(function() {
+        // Add refresh button after field (this can be done in the template as well)
+        $('img.captcha').after(
+            $('<a href="#void" class="captcha-refresh btn btn-secondary"><span class="fas fa-sync-alt"></span></a>')
+        );
+
+        // Click-handler for the refresh-link
+        $('.captcha-refresh').click(function(){
+            var $form = $(this).parents('form');
+            var url = location.protocol + "//" + window.location.hostname + ":"
+                      + location.port + "/captcha/refresh/";
+    
+            // Make the AJAX-call
+            $.getJSON(url, {}, function(json) {
+                $form.find('input[name="captcha_0"]').val(json.key);
+                $form.find('img.captcha').attr('src', json.image_url);
+            });
+
+            $('#id_captcha_1').val('');
+    
+            return false;
+        });
+    });
+
+    $(document).ready(function() {
+        $('#id_captcha_1').addClass('form-control');
+    } );
+</script>
+
+<script>
+    $(document).ready(function() {
+        $('#contactForm').on('submit', function(event) {
+            event.preventDefault();  // Prevent default form submission
+            
+            // Serialize form data
+            var formData = $(this).serialize();
+            
+            // Submit form via AJAX to the new URL for validation
+            $.ajax({
+                type: 'POST',
+                url: '{% url "contact_submit" %}',
+                data: formData,
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        // Handle successful submission
+                        showPopup('Your message was sent. Thank you!', true);
+                    } else {
+                        if (response.errors) {
+                            var firstErrorField = Object.keys(response.errors)[0];
+                            var firstErrorMessage = response.errors[firstErrorField][0]["message"];
+                            showPopup(firstErrorMessage, false);
+                            if (firstErrorField === 'captcha') {
+                                $('.captcha-refresh').click();
+                            }
+                        } else {
+                            // Default error message
+                            showPopup('Failed to submit the form. Please check your input and try again.', false);
+                        }
+                    }
+                },
+                error: function(xhr, status, error) {
+                    // Handle AJAX errors
+                    console.error('Contact form submission failed:', status, error);
+                    var message = 'An error occurred while submitting the form. Please try again later.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        var errors = xhr.responseJSON.errors;
+                        var firstErrorField = Object.keys(errors)[0];
+                        if (firstErrorField) {
+                            message = errors[firstErrorField][0].message;
+                            if (firstErrorField === 'captcha') {
+                                $('.captcha-refresh').click();
+                            }
+                        }
+                    }
+                    showPopup(message, false);
+                }
+            });
+        });
+    });
+
+    function showPopup(message, isSuccess) {
+        $('#errorMessage').text(message);
+        $('#contactPopup')
+            .removeClass('alert-success alert-danger')
+            .addClass(isSuccess ? 'alert-success' : 'alert-danger')
+            .show();
+        // Hide popup div after 4 seconds
+        setTimeout(function() {
+            $('#contactPopup').hide();
+        }, 4000);
+    }
+</script>

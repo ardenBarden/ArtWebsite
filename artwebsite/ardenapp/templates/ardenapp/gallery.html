@@ -10,10 +10,30 @@
     <center>
     <div>
         <h1 class="heading">Gallery</h1>
+        <div>
+            <a href="/">
+                <button class="borderless-button">Click to Return Home</button>
+            </a>
+        </div>
     </div>
         <h2>
             {% for piece in pieces %}
-                <img src="{{ piece.image.url }}">
+                <div class="container">
+                    <img src="{{ piece.image.url }}" class="image">
+                    <div class="middle">
+                        <div class="text"> "{{ piece.title }}" </div>
+                        <br>
+                        <div class="text"> {{ piece.mat }}</div>
+                        <br>
+                        <div class="text"> {{ piece.dim }}</div>
+                        <br><br> 
+                        {% if piece.isSold %}
+                            <div class="text"> SOLD OUT </div>
+                        {% else %}
+                            <div class="text"> ${{ piece.price }}</div>
+                        {% endif %}
+                    </div>
+                </div>
             {% endfor %}
         </h2>
     </center>

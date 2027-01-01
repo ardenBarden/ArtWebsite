@@ -1,13 +1,43 @@
+from django.conf import settings
+from django.core.mail import send_mail
+from django.http import JsonResponse
 from django.shortcuts import render
-from django.http import HttpResponse
 from .models import ArtPiece
-import json
+from .forms import ContactForm
 
 # Display a simple welcome page where users can navigate to various pages. 
 # Initially, let's start with an about page.
 
 def homepage(request):
-    return render(request, 'ardenapp/homepage.html')
+    return render(request, 'ardenapp/homepage.html', {'form': ContactForm()})
+
+
+def contact_submit(request):
+    if request.method != 'POST':
+        return JsonResponse(
+            {'status': 'error', 'message': 'Invalid request method'},
+            status=405,
+        )
+
+    form = ContactForm(request.POST)
+    if not form.is_valid():
+        return JsonResponse(
+            {'status': 'error', 'errors': form.errors.get_json_data()},
+            status=400,
+        )
+
+    name = form.cleaned_data['name']
+    email = form.cleaned_data['email']
+    message = form.cleaned_data['message']
+    send_mail(
+        subject='New Message from Portfolio Website',
+        message=f'Name: {name}\nEmail: {email}\nMessage: {message}',
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[settings.CONTACT_EMAIL],
+        #reply_to=[email],
+        fail_silently=False,
+    )
+    return JsonResponse({'status': 'success'})
 
 def gallery(request):
     # When the user clicks through to the gallery, 
@@ -19,6 +49,8 @@ def gallery(request):
     }
     print(result)
     return render(request, 'ardenapp/gallery.html', result)
+
+
 
 
 ############## SPENCER SITE PAGES ####################################

@@ -25,11 +25,11 @@ class ArtPiece(models.Model):
     title = models.CharField(max_length=200)
     dim = models.CharField(max_length=200)
     mat = models.CharField(choices= [
-                        ("acrylic", "Acrylic"), 
-                        ("ceramic", "Ceramic"),
-                        ("watercolor", "Watercolor"),
-                        ("pencil", "Pencil"),
-                        ("mixedMedia", "Mixed Media")])
+                        ("Acrylic", "Acrylic"), 
+                        ("Ceramic", "Ceramic"),
+                        ("Watercolor", "Watercolor"),
+                        ("Pencil", "Pencil"),
+                        ("Mixed Media", "MixedMedia")])
     price = models.DecimalField(max_digits = 6, decimal_places=2, blank=True)
     isSold = models.BooleanField(default=False)
     bio = models.TextField()
